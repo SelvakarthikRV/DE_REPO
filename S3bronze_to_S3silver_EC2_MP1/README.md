@@ -56,6 +56,7 @@ Lambda function: `ETL_S3bronze_to_S3silver_Lambda.py`
 - Extracts bucket name and file key
 - Builds S3 path
 - Sends Spark job command to EC2 via SSM (System Manager)
+- Note: Set Lambda timeout to atleast 5-10 seconds
 
 Example command:
 ```bash
