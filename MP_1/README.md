@@ -62,7 +62,6 @@ This mini project implements a serverless-style ETL pipeline using AWS services 
 		s3://<bucket>/silver/processed_etl/
 
 📊 Logging
-
 Logs are generated at multiple levels:
 	Lambda logs:
 		CloudWatch Logs (/aws/lambda/<function-name>)
