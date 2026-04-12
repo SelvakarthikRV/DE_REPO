@@ -70,8 +70,8 @@ try:
     else:
         logger.warning(f"DataFrame is empty. No data written to {SILVER}")
 except StopIteration:
-    df.write.mode("overwrite").parquet(f"{SILVER}/no_dates")
-    logger.warning(f"No date column found. Data written to {SILVER}/no_dates")
+    df.write.mode("overwrite").parquet(f"{SILVER}/Processed_etl/no_dates")
+    logger.warning(f"No date column found. Data written to {SILVER}/Processed_etl/no_dates")
 except Exception as e:
     logger.error(f"Error during processing: {e}")
     raise
