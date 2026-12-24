@@ -1,4 +1,4 @@
-# Medallion pipeline: Snowflake + dbt + Airflow (no AWS)
+# snowflake_dbt: medallion pipeline with Snowflake + dbt + Airflow (no AWS)
 
 ```
 Python generator -> CSV -> Snowflake internal stage -> BRONZE -> SILVER -> GOLD
@@ -54,11 +54,11 @@ The four tasks should turn green:
 ## Step 5: Explore the layers
 
     USE ROLE TRANSFORMER;
-    USE WAREHOUSE MEDALLION_WH;
-    SELECT COUNT(*) FROM MEDALLION.BRONZE.ORDERS;
-    SELECT COUNT(*) FROM MEDALLION.SILVER.SILVER_ORDERS;
-    SELECT reject_reason, COUNT(*) FROM MEDALLION.SILVER.SILVER_ORDERS_REJECTED GROUP BY 1;
-    SELECT * FROM MEDALLION.GOLD.GOLD_DAILY_SALES ORDER BY order_date, category;
+    USE WAREHOUSE SNOWFLAKE_DBT_WH;
+    SELECT COUNT(*) FROM SNOWFLAKE_DBT.BRONZE.ORDERS;
+    SELECT COUNT(*) FROM SNOWFLAKE_DBT.SILVER.SILVER_ORDERS;
+    SELECT reject_reason, COUNT(*) FROM SNOWFLAKE_DBT.SILVER.SILVER_ORDERS_REJECTED GROUP BY 1;
+    SELECT * FROM SNOWFLAKE_DBT.GOLD.GOLD_DAILY_SALES ORDER BY order_date, category;
 
 ## What to study
 1. **Bronze** (`scripts/load_bronze.py`): every column is a string, so bad data
