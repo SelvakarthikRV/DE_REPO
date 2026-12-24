@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: bronze
+    database: snowflake_dbt
+    schema: BRONZE
+    tables:
+      - name: customers
+      - name: products
+      - name: orders

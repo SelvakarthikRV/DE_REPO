@@ -1,0 +1,11 @@
+name: medallion
+version: "1.0.0"
+profile: medallion
+models:
+  medallion:
+    silver:
+      +schema: SILVER
+      +materialized: table
+    gold:
+      +schema: GOLD
+      +materialized: table

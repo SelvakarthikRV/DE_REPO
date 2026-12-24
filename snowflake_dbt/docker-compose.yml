@@ -1,0 +1,20 @@
+services:
+  airflow:
+    build: .
+    command: standalone
+    env_file: .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # No login screen: local learning only, never expose this port
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      SNOWFLAKE_PRIVATE_KEY_PATH: /opt/project/keys/rsa_key.p8
+      DBT_PROFILES_DIR: /opt/project/dbt
+      DBT_TARGET_PATH: /tmp/dbt_target
+      DBT_LOG_PATH: /tmp/dbt_logs
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/project/scripts:ro
+      - ./dbt:/opt/project/dbt:ro
+      - ./keys:/opt/project/keys:ro
