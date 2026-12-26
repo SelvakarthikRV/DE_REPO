@@ -9,6 +9,11 @@ and produces reporting tables. Airflow runs it in Docker. No AWS is needed.
 Python generator -> CSV -> LANDING stage -> BRONZE -> SILVER -> GOLD
                   \__________ orchestrated by Airflow __________/
 ```
+Tool	                Version	  Where it's set
+Apache Airflow	      3.3.2	    Dockerfile
+dbt Core	            1.12.7	  Dockerfile
+dbt Snowflake adapter	1.12.5	  Dockerfile
+Python (for dbt)	    3.13.15	  From your dbt debug output
 
 | Layer  | Purpose                   | Objects |
 |--------|---------------------------|---------|
